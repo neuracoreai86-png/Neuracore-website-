@@ -1,0 +1,94 @@
+/* Tailwind Configuration */
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                'neuro-dark': '#0A0A0A',
+                'neuro-blue': '#00BFFF',
+                'neuro-purple': '#A78BFA',
+            },
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+                neon: {
+                    '0%, 100%': { 
+                        'filter': 'drop-shadow(0 0 1px rgba(0, 191, 255, 0.4)) drop-shadow(0 0 4px rgba(0, 191, 255, 0.2))',
+                    },
+                    '50%': { 
+                        'filter': 'drop-shadow(0 0 2px rgba(0, 191, 255, 0.6)) drop-shadow(0 0 8px rgba(0, 191, 255, 0.4))',
+                    },
+                }
+            },
+            animation: {
+                'neon-glow': 'neon 3s ease-in-out infinite',
+            }
+        }
+    }
+}
+
+/* Base styles for the futuristic theme */
+body {
+    background-color: #0A0A0A;
+    color: #E0F2F1;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Shared style for all neon-accented elements (text/icons) */
+.neon-text {
+    color: #00BFFF;
+    text-shadow: 0 0 5px rgba(0, 191, 255, 0.6), 0 0 10px rgba(0, 191, 255, 0.4);
+}
+
+/* Button style with a soft gradient and strong hover effect */
+.neon-button {
+    background: linear-gradient(90deg, #A78BFA, #00BFFF);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+}
+
+.neon-button:hover {
+    box-shadow: 0 0 15px #00BFFF, 0 0 25px #A78BFA;
+    transform: translateY(-2px);
+}
+
+/* Specific style for the glowing AI core in the hero */
+.ai-core {
+    border: 2px solid #00BFFF;
+    box-shadow: 
+        0 0 5px #00BFFF,
+        0 0 20px #00BFFF,
+        0 0 40px #A78BFA;
+}
+
+/* Custom scrollbar for a darker look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2D3748;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00BFFF;
+}
+
+/* Utility to hide text but keep it accessible for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
